@@ -1,0 +1,45 @@
+plugins { id 'com.android.application' }
+
+// Signature : clé personnelle fournie par GitHub Secrets si elle existe, sinon clé de développement du dépôt.
+// La clé de développement donne une signature STABLE : l'APK peut être mis à jour sans désinstaller l'application
+// (et sans perdre la progression locale).
+def envOrNull = { String key -> def v = System.getenv(key); (v != null && !v.trim().isEmpty()) ? v : null }
+
+android {
+    namespace 'bi.academie.finance'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'bi.academie.finance'
+        minSdk 23
+        targetSdk 35
+        versionCode 14
+        versionName '1.4.0'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(envOrNull('KEYSTORE_FILE') ?: 'academie-dev.jks')
+            storePassword envOrNull('KEYSTORE_PASSWORD') ?: 'academie123'
+            keyAlias envOrNull('KEY_ALIAS') ?: 'academie'
+            keyPassword envOrNull('KEY_PASSWORD') ?: 'academie123'
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

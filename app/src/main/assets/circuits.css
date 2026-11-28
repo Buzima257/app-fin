@@ -1,0 +1,28 @@
+/* Académie Finance v1.4.0 — styles Phase 5 + correctif barre de navigation (14 onglets) */
+.nav{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:2px}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:0 0 auto;min-width:68px}
+.seg{display:flex;gap:6px;overflow-x:auto;margin:10px 0 14px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:0 0 auto;border:1px solid #d5dee5;background:#fff;color:var(--navy);border-radius:20px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.circ{margin:10px 0}
+.circ summary{cursor:pointer;list-style:none}
+.circ summary::-webkit-details-marker{display:none}
+.circ summary b{display:block;margin:4px 0}
+.meter{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pill.r1,.pill.r2{background:#e3f4ec;color:#167a59}
+.pill.r3{background:#fff3d9;color:#8a6410}
+.pill.r4,.pill.r5{background:#fde8e6;color:#a33b35}
+.callout.bad{border-left-color:var(--red);background:#fff0ef}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.tbl th,.tbl td{border-bottom:1px solid #e3e9ee;padding:6px 4px;text-align:left}
+.tbl th{color:var(--muted);font-weight:700}
+.pos{color:var(--green);font-weight:700}.neg{color:var(--red);font-weight:700}
+.grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;align-items:center}
+.grid4{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:6px;align-items:center}
+.grid3 .field,.grid4 .field{margin:2px 0;padding:8px}
+.bars{margin:8px 0}.barrow{display:grid;grid-template-columns:1.6fr 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.bar{height:8px;background:#e7edf1;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+textarea.field{resize:vertical}
+details summary{outline:none}
